@@ -16,6 +16,12 @@ public class SlcUtilsConstants {
         public static final int STATUS_SYS_DISABLE = 1;//停用
         public static final String STATUS_SYS_NORMAL_DISABLE_ON_STR = STATUS_SYS_NORMAL + "";//启用
         public static final String STATUS_SYS_NORMAL_DISABLE_OFF_STR = STATUS_SYS_DISABLE + "";//停用
+
+        //存在/不存在
+        public static final Integer STATUS_EXIST = 1;
+        public static final Integer STATUS_NOT_EXIST = 0;
+        public static final String STATUS_EXIST_STR = STATUS_EXIST.toString();
+        public static final String STATUS_NOT_EXIST_STR = STATUS_NOT_EXIST.toString();
     }
 
     public static class SqlConstants {
