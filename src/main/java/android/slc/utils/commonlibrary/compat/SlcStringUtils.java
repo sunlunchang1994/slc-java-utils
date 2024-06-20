@@ -3,7 +3,7 @@ package android.slc.utils.commonlibrary.compat;
 
 import cn.hutool.core.util.ReflectUtil;
 import cn.hutool.core.util.StrUtil;
-import com.sun.istack.internal.NotNull;
+import io.reactivex.rxjava3.annotations.NonNull;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.Serializable;
@@ -93,7 +93,7 @@ public class SlcStringUtils {
      * @param varCutStrTemp  需要剪掉的字段模板
      * @return
      */
-    public static String var2UnderlineCase(String var, String excludeCutTemp, @NotNull String[] varCutStrTemp) {
+    public static String var2UnderlineCase(String var, String excludeCutTemp, @NonNull String[] varCutStrTemp) {
         if (StrUtil.isBlank(var)) {
             return var;
         }
@@ -135,7 +135,7 @@ public class SlcStringUtils {
      * @param varCutStrTemp  需要剪掉的字段模板
      * @return
      */
-    public static String methodName2FieldName(String var, String excludeCutTemp, @NotNull String[] varCutStrTemp) {
+    public static String methodName2FieldName(String var, String excludeCutTemp, @NonNull String[] varCutStrTemp) {
         if (StrUtil.isBlank(var)) {
             return var;
         }
@@ -171,7 +171,7 @@ public class SlcStringUtils {
         return getFieldName(fieldGetter, excludeTemp, VAR_CUT_STR_TEMP);
     }
 
-    public static <T, R> String getFieldName(FieldGetter<T, R> fieldGetter, String excludeCutTemp, @NotNull String[] varCutStrTemp) {
+    public static <T, R> String getFieldName(FieldGetter<T, R> fieldGetter, String excludeCutTemp, @NonNull String[] varCutStrTemp) {
         try {
             String fieldName = fieldGetter.getFieldName(excludeCutTemp, varCutStrTemp);
             return fieldName;
@@ -182,7 +182,7 @@ public class SlcStringUtils {
 
     public interface FieldGetter<T, R> extends Function<T, R>, Serializable {
 
-        default String getFieldName(String excludeCutTemp, @NotNull String[] varCutStrTemp) throws InvocationTargetException, IllegalAccessException {
+        default String getFieldName(String excludeCutTemp, @NonNull String[] varCutStrTemp) throws InvocationTargetException, IllegalAccessException {
             Method method = ReflectUtil.getMethodByName(this.getClass(), "writeReplace");
             method.setAccessible(true);
             SerializedLambda serializedLambda = (SerializedLambda) method.invoke(this);
