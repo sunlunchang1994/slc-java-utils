@@ -9,7 +9,7 @@ import java.math.RoundingMode;
  * @author slc
  * 2021-1-16 16:53:23
  */
-public class SlcBigDecimalUtil {
+public class SlcBigDecimalUtils {
 
     /**
      * 大于
