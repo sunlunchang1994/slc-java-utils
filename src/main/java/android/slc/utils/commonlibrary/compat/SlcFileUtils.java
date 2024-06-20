@@ -43,21 +43,25 @@ public final class SlcFileUtils {
 
     public static final String TIME_FORMAT = "_yyyyMMdd_HHmmss";
 
-    /**
-     * @param timeFormatHeader 格式化的头(除去时间部分)
-     * @param extension        后缀名
-     * @return 返回时间格式化后的文件名
-     */
-    public static String newFileNameByTime(String timeFormatHeader, String extension) {
-        return newFileNameByTime(timeFormatHeader) + "." + extension;
-    }
-
     public static String newFileNameByTime(String timeFormatHeader) {
         final Date date = new Date(System.currentTimeMillis());
         //必须要加上单引号
         final SimpleDateFormat dateFormat = new SimpleDateFormat("'" + timeFormatHeader + "'" + TIME_FORMAT,
                 Locale.getDefault());
         return dateFormat.format(date);
+    }
+
+    /**
+     * @param timeFormatHeader 格式化的头(除去时间部分，不要加_)
+     * @param extension        后缀名(不要加点)
+     * @return 返回时间格式化后的文件名
+     */
+    public static String newFileNameByTime(String timeFormatHeader, String extension) {
+        return newFileNameByTime(timeFormatHeader,extension,true);
+    }
+
+    public static String newFileNameByTime(String timeFormatHeader, String extension, boolean appendPointSymbol) {
+        return newFileNameByTime(timeFormatHeader) + (appendPointSymbol ? "." : "") + extension;
     }
 
     /**
