@@ -1,7 +1,7 @@
 package android.slc.db_backup.factory;
 
-import android.slc.db_backup.entity.BackupDTO;
+import android.slc.db_backup.entity.BackupDb;
 
 public interface BackupHandler {
-    void backup(BackupDTO backupDTO);
+    void backup(BackupDb backupDb);
 }

@@ -1,9 +1,5 @@
 package android.slc.db_backup.properties;
 
-import android.slc.db_backup.entity.BackupDTO;
-
-import java.util.List;
-
 //yml文件配置
 //backup:
 //  taskList:

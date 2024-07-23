@@ -1,6 +1,6 @@
 package android.slc.db_backup.entity;
 
-public class BackupDTO {
+public class BackupDb {
     private String type;
     private String execBasePath;
     private String ip;
@@ -11,7 +11,7 @@ public class BackupDTO {
     private String tableSpace;
     private String location;
     private boolean checkLocation;
-    private String enable;
+    private boolean enable;
 
     public String getType() {
         return type;
@@ -93,11 +93,11 @@ public class BackupDTO {
         this.checkLocation = checkLocation;
     }
 
-    public String getEnable() {
+    public boolean getEnable() {
         return enable;
     }
 
-    public void setEnable(String enable) {
+    public void setEnable(boolean enable) {
         this.enable = enable;
     }
 }
