@@ -26,7 +26,7 @@ public class MySQLBackupHandler implements BackupHandler {
                 dir.mkdirs();
             }
         }
-        String file = backupDb.getLocation() + File.separator + backupDb.getDb() + DateUtil.format(new Date(), "_yyyyMMdd_HHmmss") + ".sql";
+        String filePath = new File(backupDb.getLocation() + File.separator + backupDb.getDb() + DateUtil.format(new Date(), "_yyyy-MM-dd") + ".sql").getAbsolutePath();
         String command = StrUtil.trim(Command.MYSQL_COMMAND
                 .replaceAll("#\\{execBasePath}", StrUtil.emptyToDefault(backupDb.getExecBasePath(), ""))
                 .replaceAll("#\\{ip}", backupDb.getIp())
@@ -34,7 +34,7 @@ public class MySQLBackupHandler implements BackupHandler {
                 .replaceAll("#\\{username}", backupDb.getUsername())
                 .replaceAll("#\\{password}", backupDb.getPassword())
                 .replaceAll("#\\{db}", backupDb.getDb())
-                .replaceAll("#\\{file}", file));
+                .replaceAll("#\\{file}", filePath));
         Log.get().info(command);
         try {
             List<String> stringList = RuntimeUtil.execForLines(command);

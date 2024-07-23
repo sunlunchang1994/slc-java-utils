@@ -5,6 +5,7 @@ import android.slc.db_backup.thread.BackupThread;
 import cn.hutool.core.thread.ThreadUtil;
 import cn.hutool.log.Log;
 
+import java.io.File;
 import java.util.Objects;
 
 /**
@@ -24,8 +25,8 @@ public class DbBackupUtils {
         backupDb.setPassword("12345678");
         backupDb.setDb("test");//TODO
         backupDb.setLocation("/Users/jrkj");
-        execAsync(backupDb);
-        Thread.sleep(20000);
+        //execAsync(backupDb);
+        //Thread.sleep(20000);
     }
 
     public static boolean execAsync(BackupDb backupDb) {
