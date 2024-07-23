@@ -11,19 +11,21 @@ import java.util.Objects;
  * @date 2024/7/23
  **/
 public class DbBackupUtils {
+
     public static void main(String[] args) throws InterruptedException {
         BackupDTO backupDTO = new BackupDTO();
         backupDTO.setEnable("Y");
         backupDTO.setType("MySQL");
         backupDTO.setExecBasePath("");
-        backupDTO.setIp("192.18.0.174");
+        backupDTO.setIp("localhost");
         backupDTO.setPort("3306");
         backupDTO.setUsername("root");
-        backupDTO.setPassword("123456@jrkj");
-        backupDTO.setDb("office-901");
+        backupDTO.setPassword("12345678");
+        backupDTO.setDb("test");//TODO
         backupDTO.setLocation("/Users/jrkj");
         exec(backupDTO);
     }
+
     public static boolean exec(BackupDTO backupDTO) throws InterruptedException {
         if (Objects.equals(backupDTO.getEnable(), "Y")) {
             BackupThread backupThread = new BackupThread(backupDTO);
