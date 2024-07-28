@@ -28,13 +28,13 @@ public class MySQLBackupHandler implements BackupHandler {
         }
         String filePath = new File(backupDb.getLocation() + File.separator + backupDb.getDb() + DateUtil.format(new Date(), "_yyyy-MM-dd") + ".sql").getAbsolutePath();
         String command = StrUtil.trim(Command.MYSQL_COMMAND
-                .replaceAll("#\\{execBasePath}", StrUtil.emptyToDefault(backupDb.getExecBasePath(), ""))
-                .replaceAll("#\\{ip}", backupDb.getIp())
-                .replaceAll("#\\{port}", backupDb.getPort())
-                .replaceAll("#\\{username}", backupDb.getUsername())
-                .replaceAll("#\\{password}", backupDb.getPassword())
-                .replaceAll("#\\{db}", backupDb.getDb())
-                .replaceAll("#\\{file}", filePath));
+                .replace("#{execBasePath}", StrUtil.emptyToDefault(backupDb.getExecBasePath(), ""))
+                .replace("#{ip}", backupDb.getIp())
+                .replace("#{port}", backupDb.getPort())
+                .replace("#{username}", backupDb.getUsername())
+                .replace("#{password}", backupDb.getPassword())
+                .replace("#{db}", backupDb.getDb())
+                .replace("#{file}", filePath));
         Log.get().info(command);
         try {
             List<String> stringList = RuntimeUtil.execForLines(command);
