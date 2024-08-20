@@ -18,7 +18,7 @@ import java.util.Map;
  * <pre>
  *     author: slc
  *     time  : 2024/08/20
- *     desc  : utils about double cache
+ *     desc  : utils about double cache；没有实现Serializable的类不会存储到文件缓存中
  * </pre>
  */
 public class CacheDoubleSyncUtils implements CacheConstants {
@@ -98,7 +98,7 @@ public class CacheDoubleSyncUtils implements CacheConstants {
      * @param key   The key of cache.
      * @param value The value of cache.
      */
-    public void put(@NonNull final String key, final Serializable value) {
+    public void put(@NonNull final String key, final Object value) {
         put(key, value, -1);
     }
 
@@ -109,12 +109,18 @@ public class CacheDoubleSyncUtils implements CacheConstants {
      * @param value    The value of cache.
      * @param saveTime The save time of cache, in seconds.
      */
-    public void put(@NonNull final String key, final Serializable value, int saveTime) {
+    public void put(@NonNull final String key, final Object value, int saveTime) {
+        put(key, value, saveTime, false);
+    }
+
+    public void put(@NonNull final String key, final Object value, int saveTime, boolean saveDisk) {
         if (value == null) return;
         long dueTime = saveTime < 0 ? -1 : System.currentTimeMillis() + saveTime * 1000L;
         CacheValue cacheValue = new CacheValue(dueTime, value);
         mMemoryCache.put(key, cacheValue);
-        mCacheDiskUtils.put(key, GsonUtils.toJson(cacheValue));
+        if (saveDisk && value instanceof Serializable) {
+            mCacheDiskUtils.put(key, cacheValue);
+        }
     }
 
     /**
@@ -140,7 +146,7 @@ public class CacheDoubleSyncUtils implements CacheConstants {
         CacheValue val = mMemoryCache.get(key);
         if (val == null) {
             //从本地缓存中找
-            val = GsonUtils.fromJson(mCacheDiskUtils.getString(key), CacheValue.class);
+            val = (CacheValue) mCacheDiskUtils.getSerializable(key);
             //找到了添加到内存缓存中
             if (val != null) {
                 mMemoryCache.put(key, val);
@@ -189,14 +195,14 @@ public class CacheDoubleSyncUtils implements CacheConstants {
 
     public static final class CacheValue implements Serializable {
         long dueTime;
-        Serializable value;
+        Object value;
 
-        CacheValue(long dueTime, Serializable value) {
+        CacheValue(long dueTime, Object value) {
             this.dueTime = dueTime;
             this.value = value;
         }
 
-        public void setValue(Serializable value) {
+        public void setValue(Object value) {
             this.value = value;
         }
     }
@@ -208,7 +214,7 @@ public class CacheDoubleSyncUtils implements CacheConstants {
         CacheValue val = mMemoryCache.get(key);
         if (val == null) {
             //从本地缓存中找
-            val = GsonUtils.fromJson(mCacheDiskUtils.getString(key), CacheValue.class);
+            val = (CacheValue) mCacheDiskUtils.getSerializable(key);
             //找到了添加到内存缓存中
             if (val != null) {
                 mMemoryCache.put(key, val);
@@ -225,12 +231,15 @@ public class CacheDoubleSyncUtils implements CacheConstants {
         return null;
     }
 
-    protected void setAndKeepTTL(@NonNull final String key, final Serializable value) {
+    protected void setAndKeepTTL(@NonNull final String key, final Object value) {
         CacheValue cacheValue = getCache(key);
         if (cacheValue == null) {
             return;
         }
         cacheValue.setValue(value);
+        if (value instanceof Serializable) {
+            mCacheDiskUtils.put(key, cacheValue);
+        }
     }
 
     protected long getTimeToLive(@NonNull final String key) {
