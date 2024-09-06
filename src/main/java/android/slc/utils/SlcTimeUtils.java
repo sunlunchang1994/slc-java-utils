@@ -16,6 +16,28 @@ import java.util.Date;
  * 包括时间格式化等等工具
  */
 public class SlcTimeUtils {
+
+    public final static String FULL = "yyyy-MM-dd HH:mm:ss";
+    public final static String Y_MO_D_H_M = "yyyy-MM-dd HH:mm";
+    public final static String Y_MO_D = "yyyy-MM-dd";
+    public final static String Y_MO = "yyyy-MM";
+    public final static String MO_D = "MM-dd";
+    public final static String MO_D_H_M = "MM-dd HH:mm";
+    public final static String H_M_S = "HH:mm:ss";
+    public final static String H_M = "HH:mm";
+
+    public final static String ZH_FULL = "yyyy年MM月dd日 HH时mm分ss秒";
+    public final static String ZH_FULL_EN_TIME = "yyyy年MM月dd日 HH:mm:ss";
+    public final static String ZH_Y_MO_D_H_M = "yyyy年MM月dd日 HH时mm分";
+    public final static String ZH_Y_MO_D_H_M_EN_TIME = "yyyy年MM月dd日 HH:mm";
+    public final static String ZH_Y_MO_D = "yyyy年MM月dd日";
+    public final static String ZH_Y_MO = "yyyy年MM月";
+    public final static String ZH_MO_D = "MM月dd日";
+    public final static String ZH_MO_D_H_M = "MM月dd日 HH时mm分";
+    public final static String ZH_MO_D_H_M_EN_TIME = "MM月dd日 HH:mm";
+    public final static String ZH_H_M_S = "HH时mm分ss秒";
+    public final static String ZH_H_M = "HH时mm分";
+
     public final static int VALUE_MINUTE_WITH_SECOND = 60;//1分钟/秒单位
     public final static int VALUE_MINUTE_WITH_MILLIS = 60 * 1000;//一分钟/毫秒单位
     public final static int VALUE_HOUR_WITH_MILLIS = VALUE_MINUTE_WITH_MILLIS * 60;
