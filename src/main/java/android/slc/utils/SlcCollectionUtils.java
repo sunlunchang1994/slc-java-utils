@@ -1,12 +1,11 @@
 package android.slc.utils;
 
 
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import org.apache.commons.collections4.CollectionUtils;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 /**
  * @Description:
@@ -53,20 +52,93 @@ public class SlcCollectionUtils {
         return isOnlyOne(CollectionUtils.size(collection));
     }
 
+    /**
+     * 是否只有一个
+     * @param size
+     * @return
+     */
     public static boolean isOnlyOne(int size) {
         return size == 1;
     }
 
+    /**
+     * index是第一个
+     * @param index
+     * @return
+     * @param <T>
+     */
     public static <T> boolean indexIsFirst(int index) {
         return index == 0;
     }
 
-    public static <T> boolean indexIsLast(int index, Collection<T> collection) {
+    /**
+     * index是最后一个
+     * @param index
+     * @param collection
+     * @return
+     * @param <T>
+     */
+    public static <T> boolean indexIsLast(int index, Iterable<T> collection) {
         return indexIsLast(index, CollectionUtils.size(collection));
     }
 
+    /**
+     * index是最后一个
+     * @param index
+     * @param size
+     * @return
+     * @param <T>
+     */
     public static <T> boolean indexIsLast(int index, int size) {
         return index == size - 1;
+    }
+
+    /**
+     * 遍历，为空不accept
+     *
+     * @param iterable
+     * @param consumer
+     * @param <T>
+     */
+    public static <T> void forEachWithNoNull(Iterable<T> iterable, ConsumerNoNull<T> consumer) {
+        CollUtil.forEach(iterable, consumer);
+    }
+
+    /**
+     * 遍历，为空不accept
+     *
+     * @param iterator
+     * @param consumer
+     * @param <T>
+     */
+    public static <T> void forEachWithNoNull(Iterator<T> iterator, ConsumerNoNull<T> consumer) {
+        CollUtil.forEach(iterator, consumer);
+    }
+
+    /**
+     * 遍历，为空不accept
+     *
+     * @param enumeration
+     * @param consumer
+     * @param <T>
+     */
+    public static <T> void forEachWithNoNull(Enumeration<T> enumeration, ConsumerNoNull<T> consumer) {
+        CollUtil.forEach(enumeration, consumer);
+    }
+
+    /**
+     * 过滤空
+     *
+     * @param <T>
+     */
+    public interface ConsumerNoNull<T> extends CollUtil.Consumer<T> {
+        default void accept(T value, int index) {
+            if (value != null) {
+                acceptNoNull(value, index);
+            }
+        }
+
+        void acceptNoNull(T value, int index);
     }
 
     public interface Transformer<E1, E2> {
