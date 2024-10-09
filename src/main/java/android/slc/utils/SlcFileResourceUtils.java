@@ -91,7 +91,7 @@ public class SlcFileResourceUtils {
             if (resourceFile.isDirectory()) {
                 //Log.get().info("resourceFile：{}", resourceFile.getAbsolutePath());
             }
-            FileUtil.copyContent(resourceFile, FileUtil.file(targetPath), true);
+            FileUtil.copyContent(resourceFile, FileUtil.file(targetPath,FileUtil.getName(resourceFile)), true);
         }
     }
 
