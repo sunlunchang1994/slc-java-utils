@@ -56,7 +56,8 @@ public class SlcFileResourceUtils {
                     if (StringUtils.startsWith(currentEntryName, basePath)) {
                         if (!StringUtils.endsWith(currentEntryName, StrPool.SLASH)) {
                             try {
-                                String entryRelativePathByBasePath = StrUtil.removeAll(currentEntryName, basePath);
+                                String entryRelativePathByBasePath = StrUtil.removePrefix(currentEntryName, basePath);
+                                //String entryRelativePathByBasePath = StrUtil.removeAll(currentEntryName, basePath);
                                 File dest;
                                 if (StringUtils.isNotEmpty(entryRelativePathByBasePath)) {
                                     dest = FileUtil.file(targetPath, entryRelativePathByBasePath);
