@@ -1,5 +1,6 @@
 package android.slc.utils;
 
+import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.file.FileNameUtil;
 import cn.hutool.core.text.StrPool;
 import cn.hutool.core.util.StrUtil;
@@ -157,5 +158,23 @@ public final class SlcFileUtils {
     public static String removeSeparatorWithStart(String path) {
         String result = StrUtil.removePrefix(path, File.separator);
         return result;
+    }
+
+    /**
+     * 获取文件执行路径（绝对路径）
+     *
+     * @return 文件执行路径
+     */
+    public static String getUserDirPath() {
+        return System.getProperty("user.dir");
+    }
+
+    /**
+     * 获取文件执行目录
+     *
+     * @return 文件执行目录
+     */
+    public static File getUserDir() {
+        return FileUtil.file(getUserDirPath());
     }
 }
