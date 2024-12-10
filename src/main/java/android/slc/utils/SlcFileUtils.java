@@ -1,5 +1,6 @@
 package android.slc.utils;
 
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.io.file.FileNameUtil;
 import cn.hutool.core.text.StrPool;
@@ -176,5 +177,17 @@ public final class SlcFileUtils {
      */
     public static File getUserDir() {
         return FileUtil.file(getUserDirPath());
+    }
+
+    /**
+     * 根据路径获取名称
+     * @param path
+     * @return
+     */
+    public static String getNameByPath(String path) {
+        if (StrUtil.startWith(path, "http") || StrUtil.startWith(path, "https")) {
+            return CollectionUtil.getLast(StrUtil.splitTrim(path, "/"));
+        }
+        return FileUtil.getName(path);
     }
 }
