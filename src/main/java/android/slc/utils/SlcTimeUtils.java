@@ -17,6 +17,7 @@ import java.util.Date;
  */
 public class SlcTimeUtils {
 
+    public final static String Y = "yyyy";
     public final static String FULL = "yyyy-MM-dd HH:mm:ss";
     public final static String Y_MO_D_H_M = "yyyy-MM-dd HH:mm";
     public final static String Y_MO_D = "yyyy-MM-dd";
@@ -26,6 +27,7 @@ public class SlcTimeUtils {
     public final static String H_M_S = "HH:mm:ss";
     public final static String H_M = "HH:mm";
 
+    public final static String ZH_Y = "yyyy年";
     public final static String ZH_FULL = "yyyy年MM月dd日 HH时mm分ss秒";
     public final static String ZH_FULL_EN_TIME = "yyyy年MM月dd日 HH:mm:ss";
     public final static String ZH_Y_MO_D_H_M = "yyyy年MM月dd日 HH时mm分";
