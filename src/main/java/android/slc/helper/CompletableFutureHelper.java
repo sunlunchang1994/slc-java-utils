@@ -31,6 +31,15 @@ public class CompletableFutureHelper<U> {
         this.executor = executor;
     }
 
+    public Executor getExecutor() {
+        return executor;
+    }
+
+    public CompletableFuture<U> create() {
+        CompletableFuture<U> completableFuture = new CompletableFuture<>();
+        return completableFuture;
+    }
+
     public CompletableFuture<U> supplyAsync(Supplier<U> supplier) {
         CompletableFuture<U> completableFuture;
         if (executor != null) {
