@@ -1,6 +1,9 @@
 package android.slc.utils;
 
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.io.file.FileNameUtil;
+import cn.hutool.core.util.StrUtil;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
@@ -27,7 +30,7 @@ public class SlcPathUtils {
     }
 
     public static void setRootDir(String rootDir) {
-        if (StringUtils.isEmpty(rootDir)) {
+        if (StrUtil.isEmpty(rootDir)) {
             throw new RuntimeException("rootDir不能为空");
         }
         ROOT_DIR = rootDir;
@@ -38,7 +41,7 @@ public class SlcPathUtils {
     }
 
     public static void setBaseDir(String baseDir) {
-        if (StringUtils.isEmpty(baseDir)) {
+        if (StrUtil.isEmpty(baseDir)) {
             throw new RuntimeException("baseDir不能为空");
         }
         BASE_DIR = baseDir;
@@ -55,6 +58,14 @@ public class SlcPathUtils {
         return appPath;
     }
 
+    public static File getFileByApp(String... path) {
+        return FileUtil.file(FileUtil.file(getAppPath()), path);
+    }
+
+    public static String getPathByApp(String... path) {
+        return getFileByApp(path).getAbsolutePath();
+    }
+
     //*************************************  cache  *************************//
     public static String getAppCachePath() {
         String appCachePath = getAppPath() + File.separator + "cache";
@@ -68,8 +79,22 @@ public class SlcPathUtils {
      * @param path
      * @return
      */
-    public static File createAppCacheFile(String... path) {
+    public static File getFileByAppCache(String... path) {
         return FileUtil.file(FileUtil.file(getAppCachePath()), path);
+    }
+
+    public static String getPathByAppCache(String... path) {
+        return getFileByAppCache(path).getAbsolutePath();
+    }
+
+    /**
+     * 获取模板文件
+     *
+     * @return
+     */
+    public static String getTemplatesPath() {
+        File bookPageTemp = FileUtil.mkdir(getFileByAppCache("templates").getAbsolutePath());
+        return bookPageTemp.getAbsolutePath();
     }
 
     //*************************************  db  *************************//
@@ -85,7 +110,7 @@ public class SlcPathUtils {
      * @param path
      * @return
      */
-    public static File createAppDbFile(String... path) {
+    public static File getFileByAppDb(String... path) {
         return FileUtil.file(FileUtil.file(getAppDbPath()), path);
     }
 
@@ -96,32 +121,12 @@ public class SlcPathUtils {
         return appFilePath;
     }
 
-    public static File createAppFileFile(String... path) {
+    public static File getFileByAppFile(String... path) {
         return FileUtil.file(FileUtil.file(getAppFilePath()), path);
     }
 
-    public static String getAppFileFilePath(String... path) {
-        return createAppFileFile(path).getAbsolutePath();
-    }
-
-    //*************************************  templates  *************************//
-
-    /**
-     * 获取模板文件
-     *
-     * @return
-     */
-    public static String getTemplatesPath() {
-        File templatesFile = FileUtil.mkdir(createAppCacheFile("templates").getAbsolutePath());
-        return templatesFile.getAbsolutePath();
-    }
-
-    public static File createTemplatesFile(String... path) {
-        return FileUtil.file(FileUtil.file(getAppFilePath()), path);
-    }
-
-    public static String getAppTemplatesPath(String... path) {
-        return createTemplatesFile(path).getAbsolutePath();
+    public static String getPathByAppFile(String... path) {
+        return getFileByAppFile(path).getAbsolutePath();
     }
 
     /**
@@ -131,7 +136,7 @@ public class SlcPathUtils {
      * @return
      */
     public static String appFile2RelativePath(String absolutePath) {
-        return StringUtils.remove(absolutePath, getAppFilePath());
+        return StrUtil.removeAll(absolutePath, getAppFilePath());
     }
 
     /**
@@ -141,7 +146,7 @@ public class SlcPathUtils {
      * @return
      */
     public static String relativePath2AppFile(String relativePath) {
-        if (!StringUtils.startsWith(relativePath, File.separator)) {
+        if (!StrUtil.startWith(relativePath, File.separator)) {
             relativePath = File.separator + relativePath;
         }
         return getAppFilePath() + relativePath;
@@ -155,4 +160,10 @@ public class SlcPathUtils {
         return path2Url(FileUtil.file(filePath));
     }
 
+    public static String getNameByPath(String path) {
+        if (StrUtil.startWith(path, "http") || StrUtil.startWith(path, "https")) {
+            return CollectionUtil.getLast(StrUtil.splitTrim(path, "/"));
+        }
+        return FileNameUtil.getName(path);
+    }
 }
