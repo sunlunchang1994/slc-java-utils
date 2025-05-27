@@ -80,7 +80,7 @@ public final class SlcCrashUtils {
     public static void init(final String crashDirPath, final OnCrashListener onCrashListener) {
         String dirPath;
         if (StringUtils.isBlank(crashDirPath)) {
-            dirPath = SlcPathUtils.getAppFileFilePath("crash");
+            dirPath = SlcPathUtils.getPathByAppFile("crash");
             dirPath = dirPath.endsWith(FILE_SEP) ? dirPath : dirPath + FILE_SEP;
         } else {
             dirPath = crashDirPath.endsWith(FILE_SEP) ? crashDirPath : crashDirPath + FILE_SEP;
