@@ -114,6 +114,10 @@ public class SlcPathUtils {
         return FileUtil.file(FileUtil.file(getAppDbPath()), path);
     }
 
+    public static String getPathByAppDb(String... path) {
+        return getFileByAppDb(path).getAbsolutePath();
+    }
+
     //*************************************  file  *************************//
     public static String getAppFilePath() {
         String appFilePath = getAppPath() + File.separator + "file";
